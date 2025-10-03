@@ -1,0 +1,50 @@
+# GymBeam Case Study - Node.js Picking Optimizer
+
+Cieľom je vytvoriť HTTP server, ktorý optimalizuje trasu pre vyzdvihovanie produktov v sklade.
+
+## Funkcionalita
+
+- HTTP server bežiaci na porte **3000**
+- Jeden endpoint: `POST /optimize-picking`  
+- HTTP Request: 
+POST: http://localhost:3000/optimize-picking
+{
+  "products": ["product-1","product-2"],
+  "startingPosition": { "x":0, "y":0, "z":0 }
+}
+
+- Prijíma objednávku s produktami a počiatočnou pozíciou pracovníka
+- Vracia optimálnu trasu (`pickingOrder`) a celkovú vzdialenosť (`distance`)
+- Mock dátový zdroj pre testovanie s prístupom k reálnemu API, ak nefunguje je pouzity MOCK priamo v zdrojaku
+
+---
+
+## Štruktúra projektu
+├── src/
+│ ├── index.ts # Express server
+│ ├── optimizer.ts # Hlavná optimalizačná funkcia
+│ └── warehouseApi.ts # Mock API pre získanie pozícií produktov
+├── package.json
+├── tsconfig.json
+└── README.md
+
+## Spustenie projektu
+npm install
+npm run dev
+
+POSTMAN: 
+Req:
+{
+  "products": ["product-1","product-2","product-3"],
+  "startingPosition": { "x": 0, "y": 0, "z": 0 }
+}
+
+Res:
+{
+  "pickingOrder": [
+    { "productId": "product-1", "positionId": "position-1" },
+    { "productId": "product-2", "positionId": "position-3" },
+    { "productId": "product-3", "positionId": "position-6" }
+  ],
+  "distance": 15.965955404220505
+}
